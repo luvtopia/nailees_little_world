@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>phoning — naile's little world</title>
+   <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="desktop-bg">
+   <header class="topbar">
+      <div class="brand">
+         <div class="brand-title">phoning</div>
+         <div class="brand-sub">always on your side ♡</div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+         <a class="tab-btn active" href="home.html"><span>🏠</span><span>home</span></a>
+         <a class="tab-btn" href="music.html"><span>🎧</span><span>music</span></a>
+         <a class="tab-btn" href="diary.html"><span>💬</span><span>diary</span></a>
+         <a class="tab-btn" href="garden.html"><span>⭐</span><span>garden</span></a>
+         <a class="tab-btn" href="games.html"><span>🪐</span><span>games</span></a>
+         <a class="tab-btn" href="more.html"><span>😊</span><span>more ▾</span></a>
+      </nav>
+   </header>
+
+   <section class="win page-panel home-panel" aria-label="Home music controls">
+      <div class="win-bar">
+         <span>home mini-deck ♪</span>
+         <div class="win-controls"><span>♡</span></div>
+      </div>
+      <div class="win-body page-panel-body">
+         <button type="button" class="panel-btn" data-player-prev>⏮</button>
+         <button type="button" class="panel-btn" data-player-toggle>▶</button>
+         <button type="button" class="panel-btn" data-player-next>⏭</button>
+         <div class="panel-track">
+            <strong data-player-title>♪ Super Shy</strong>
+            <small data-player-artist>NewJeans</small>
+         </div>
+         <a class="win-link" href="music.html">open music</a>
+      </div>
+   </section>
+
+   <main class="home-grid">
+      <div class="col">
+         <section class="win">
+            <div class="win-bar">
+               <span>my room ♡</span>
+               <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="win-body">
+               <div class="avatar-wrap" role="img" aria-label="nailee's flower avatar">
+                  <span aria-hidden="true">🌷</span>
+               </div>
+               <div class="profile-name">nailee☆</div>
+               <div class="status-online">● online</div>
+               <ul class="menu-list">
+                  <li><span>profile</span><span>›</span></li>
+                  <li><span>messages</span><span class="badge">5</span></li>
+                  <li><span>friends</span><span>›</span></li>
+                  <li><span>settings</span><span>›</span></li>
+               </ul>
+            </div>
+         </section>
+      </div>
+
+      <div class="col">
+         <section class="win">
+            <div class="win-bar">
+               <span>welcome to phoning! ♡</span>
+               <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="win-body welcome-grid">
+               <div class="banner-photo" role="img" aria-label="Lavender welcome banner">
+                  <span aria-hidden="true">✦ ♡ ✦</span>
+                  <strong>nailee's little world</strong>
+                  <small>little moments, big feelings ♡</small>
+               </div>
+               <div class="welcome-text">
+                  <p><strong>hi! 👋</strong></p>
+                  <p>welcome to my little world ♡</p>
+                  <p>here you can listen to music, play games, take care of your garden and more!</p>
+                  <p>have a nice day! ☆</p>
+               </div>
+            </div>
+         </section>
+
+         <section class="win">
+            <div class="win-bar">
+               <span>my garden ♡</span>
+               <div class="win-controls">
+                  <a class="win-link" href="garden.html">⛶ full</a>
+                  <span>—</span>
+                  <span>□</span>
+                  <span>×</span>
+               </div>
+            </div>
+            <div class="win-body">
+               <div class="garden-frame-wrap">
+                  <iframe class="garden-frame" src="garden.html?embed=1" title="my garden"></iframe>
+               </div>
+            </div>
+         </section>
+      </div>
+
+      <div class="col">
+         <section class="win">
+            <div class="win-body">
+               <div class="clock-box">
+                  <time class="clock-time" id="clock-time"></time>
+                  <time class="clock-date" id="clock-date"></time>
+               </div>
+            </div>
+         </section>
+
+         <section class="win">
+            <div class="win-bar">
+               <span>mood today?</span>
+               <div class="win-controls"><span>×</span></div>
+            </div>
+            <div class="win-body">
+               <div class="mood-widget" data-mood-widget>
+                  <div class="mood-readout">
+                     <span class="mood-face" data-mood-face aria-hidden="true">🙂</span>
+                     <strong data-mood-label>Doing okay</strong>
+                  </div>
+                  <input class="mood-range" type="range" min="0" max="3" step="1" value="2"
+                     data-mood-range aria-label="Rate your mood from not great to feeling great" />
+                  <div class="mood-scale"><span>Not great</span><span>Feeling great</span></div>
+               </div>
+            </div>
+         </section>
+
+         <section class="win">
+            <div class="win-bar">
+               <span>today's to-do list ☆</span>
+               <div class="win-controls"><span data-todo-count>0 tasks left</span></div>
+            </div>
+            <div class="win-body">
+               <ul class="todo-list" data-todo-list aria-label="Today's tasks"></ul>
+               <p class="daily-status" data-daily-status role="status" aria-live="polite"></p>
+            </div>
+         </section>
+
+      </div>
+   </main>
+
+   <script>
+      (() => {
+         const timeElement = document.getElementById("clock-time");
+         const dateElement = document.getElementById("clock-date");
+         let timeoutId;
+
+         function updateClock() {
+            const now = new Date();
+            timeElement.dateTime = now.toISOString();
+            dateElement.dateTime = now.toISOString();
+            timeElement.textContent = new Intl.DateTimeFormat("en-US", {
+               hour: "numeric",
+               minute: "2-digit",
+            }).format(now);
+            dateElement.textContent = new Intl.DateTimeFormat("en-US", {
+               weekday: "short",
+               month: "short",
+               day: "numeric",
+            }).format(now);
+            timeoutId = window.setTimeout(updateClock, 60000 - (Date.now() % 60000));
+         }
+
+         function stopClock() {
+            window.clearTimeout(timeoutId);
+            window.removeEventListener("naile:pagehide", stopClock);
+         }
+
+         window.addEventListener("naile:pagehide", stopClock, { once: true });
+         updateClock();
+      })();
+
+   </script>
+</body>
+
+</html>

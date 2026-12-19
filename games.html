@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>games — naile's little world</title>
+   <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="css/games.css" />
+</head>
+
+<body class="desktop-bg games-page">
+   <div class="games-shell">
+      <header class="topbar">
+         <div class="brand">
+            <div class="brand-title">game zone</div>
+            <div class="brand-sub">tiny games, big fun ♡</div>
+         </div>
+         <nav class="nav-tabs" aria-label="Main navigation">
+            <a class="tab-btn" href="home.html"><span>🏠</span><span>home</span></a>
+            <a class="tab-btn" href="music.html"><span>🎧</span><span>music</span></a>
+            <a class="tab-btn" href="diary.html"><span>💬</span><span>diary</span></a>
+            <a class="tab-btn" href="garden.html"><span>⭐</span><span>garden</span></a>
+            <a class="tab-btn active" href="games.html"><span>🪐</span><span>games</span></a>
+            <a class="tab-btn" href="more.html"><span>😊</span><span>more ▾</span></a>
+         </nav>
+      </header>
+
+      <section class="win page-panel games-player" aria-label="Music controls">
+         <div class="win-bar">
+            <span>game zone radio ♪</span>
+            <div class="win-controls"><span>♡</span></div>
+         </div>
+         <div class="win-body page-panel-body">
+            <button type="button" class="panel-btn" data-player-prev aria-label="Previous track">⏮</button>
+            <button type="button" class="panel-btn" data-player-toggle aria-label="Play or pause">▶</button>
+            <button type="button" class="panel-btn" data-player-next aria-label="Next track">⏭</button>
+            <div class="panel-track">
+               <strong data-player-title>♪ Super Shy</strong>
+               <small data-player-artist>NewJeans</small>
+            </div>
+         </div>
+      </section>
+
+      <main class="games-main">
+         <section class="games-intro win">
+            <div class="win-bar">
+               <span>welcome to the game zone! ✨</span>
+               <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="win-body">
+               <p>Pick a little game and have fun ♡</p>
+               <nav class="game-jump-links" aria-label="Choose a game" role="tablist">
+                  <button class="game-tab" id="puzzle-tab" type="button" role="tab" aria-selected="true"
+                     aria-controls="puzzle" data-game-tab="puzzle">🧩 sliding puzzle</button>
+                  <button class="game-tab" id="tetris-tab" type="button" role="tab" aria-selected="false"
+                     aria-controls="tetris" data-game-tab="tetris" tabindex="-1">💿 Y2K blocks</button>
+                  <button class="game-tab" id="tic-tac-toe-tab" type="button" role="tab" aria-selected="false"
+                     aria-controls="tic-tac-toe" data-game-tab="tic-tac-toe" tabindex="-1">⭕ tic-tac-toe</button>
+               </nav>
+            </div>
+         </section>
+
+         <div class="games-grid">
+            <section class="win game-window puzzle-window" id="puzzle" role="tabpanel" aria-labelledby="puzzle-tab">
+               <div class="win-bar">
+                  <span>🧩 sliding tile puzzle</span>
+                  <div class="win-controls"><span>✦</span></div>
+               </div>
+               <div class="win-body game-body">
+                  <p class="game-description">Put the numbers in order. Slide a tile into the empty spot!</p>
+                  <div class="puzzle-stats">
+                     <span>moves <strong data-puzzle-moves>0</strong></span>
+                     <span data-puzzle-status role="status" aria-live="polite">Ready when you are ♡</span>
+                  </div>
+                  <div class="puzzle-board" data-puzzle-board role="group" aria-label="Sliding tile puzzle"></div>
+                  <div class="game-actions">
+                     <button class="game-btn" type="button" data-puzzle-shuffle>↻ shuffle</button>
+                  </div>
+               </div>
+            </section>
+
+            <section class="win game-window tetris-window" id="tetris" role="tabpanel" aria-labelledby="tetris-tab" hidden>
+               <div class="win-bar">
+                  <span>💿 Y2K block party</span>
+                  <div class="win-controls"><span>✦</span></div>
+               </div>
+               <div class="win-body game-body">
+                  <p class="game-description">Stack the shiny blocks. Clear lines and chase your high score!</p>
+                  <div class="tetris-layout">
+                     <div class="tetris-screen">
+                        <canvas class="tetris-canvas" data-tetris-board width="240" height="400" tabindex="0"
+                           aria-label="Tetris game board. Use arrow keys to move and rotate, space to drop."></canvas>
+                     </div>
+                     <aside class="tetris-side">
+                        <div class="tetris-readout"><span>score</span><strong data-tetris-score>0</strong></div>
+                        <div class="tetris-readout"><span>lines</span><strong data-tetris-lines>0</strong></div>
+                        <div class="tetris-next-label">next ✦</div>
+                        <canvas class="tetris-next" data-tetris-next width="120" height="100"
+                           aria-label="Next Tetris block"></canvas>
+                        <p class="tetris-status" data-tetris-status role="status" aria-live="polite">Press start to play!</p>
+                     </aside>
+                  </div>
+                  <div class="game-actions tetris-actions">
+                     <button class="game-btn" type="button" data-tetris-action="start">▶ start</button>
+                     <button class="game-btn" type="button" data-tetris-action="pause" disabled>Ⅱ pause</button>
+                     <button class="game-btn" type="button" data-tetris-action="restart">↻ restart</button>
+                  </div>
+                  <p class="tetris-help">← → move · ↑ rotate · ↓ soft drop · space hard drop · P pause</p>
+               </div>
+            </section>
+
+            <section class="win game-window xo-window" id="tic-tac-toe" role="tabpanel" aria-labelledby="tic-tac-toe-tab" hidden>
+               <div class="win-bar">
+                  <span>⭕ tic-tac-toe with a bot</span>
+                  <div class="win-controls"><span>✦</span></div>
+               </div>
+               <div class="win-body game-body">
+                  <p class="game-description">You play X. Get three in a row to win!</p>
+                  <p class="xo-status" data-xo-status role="status" aria-live="polite">Your turn — pick a square ♡</p>
+                  <div class="xo-board" data-xo-board role="group" aria-label="Tic-tac-toe board"></div>
+                  <div class="game-actions">
+                     <button class="game-btn" type="button" data-xo-reset>↻ new round</button>
+                  </div>
+                  <p class="xo-score" aria-live="polite">
+                     <span>You <strong data-xo-player-score>0</strong></span>
+                     <span>Bot <strong data-xo-bot-score>0</strong></span>
+                     <span>Ties <strong data-xo-tie-score>0</strong></span>
+                  </p>
+               </div>
+            </section>
+         </div>
+      </main>
+   </div>
+   <script src="js/games.js"></script>
+</body>
+
+</html>

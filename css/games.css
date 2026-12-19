@@ -1,0 +1,398 @@
+.games-shell {
+   max-width: 1160px;
+   margin: 0 auto;
+}
+
+.games-player .win-bar {
+   background: linear-gradient(90deg, #ffbce8 0%, #c6c0ff 52%, #a9edff 100%);
+}
+
+.games-main {
+   display: grid;
+   gap: 14px;
+}
+
+.games-intro .win-body {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 12px;
+   flex-wrap: wrap;
+}
+
+.games-intro p,
+.game-description {
+   margin: 0;
+   font-size: 12px;
+   line-height: 1.5;
+}
+
+.game-jump-links {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 7px;
+}
+
+.game-jump-links .game-tab {
+   padding: 6px 10px;
+   border: 1.5px solid #ffffff;
+   border-radius: 999px;
+   background: rgba(255, 255, 255, 0.76);
+   color: var(--ink);
+   font: inherit;
+   font-size: 11px;
+   font-weight: 800;
+   cursor: pointer;
+}
+
+.game-jump-links .game-tab:hover,
+.game-jump-links .game-tab[aria-selected="true"] {
+   background: #ffffff;
+   transform: translateY(-1px);
+}
+
+.games-grid {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 14px;
+   align-items: start;
+}
+
+.game-window {
+   min-width: 0;
+   scroll-margin-top: 14px;
+}
+
+.game-window[hidden] {
+   display: none;
+}
+
+.puzzle-window .win-bar {
+   background: linear-gradient(90deg, #d5a5ff 0%, #f8c5ed 54%, #b8eaff 100%);
+}
+
+.tetris-window .win-bar {
+   background: linear-gradient(90deg, #8eeaff 0%, #c1b6ff 50%, #ffbce8 100%);
+}
+
+.xo-window .win-bar {
+   background: linear-gradient(90deg, #ffb9cf 0%, #e0baff 55%, #c8c0ff 100%);
+}
+
+.game-body {
+   display: grid;
+   justify-items: center;
+   gap: 11px;
+}
+
+.game-description {
+   width: 100%;
+   min-height: 18px;
+   text-align: center;
+}
+
+.puzzle-stats {
+   width: min(100%, 340px);
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 8px;
+   font-size: 11px;
+   font-weight: 700;
+}
+
+.puzzle-stats > span:last-child {
+   text-align: right;
+}
+
+.puzzle-stats strong {
+   display: inline-grid;
+   place-items: center;
+   min-width: 24px;
+   min-height: 23px;
+   margin-left: 3px;
+   border-radius: 6px;
+   background: rgba(255, 255, 255, 0.74);
+}
+
+.puzzle-board {
+   width: min(100%, 340px);
+   aspect-ratio: 1;
+   display: grid;
+   grid-template-columns: repeat(4, minmax(0, 1fr));
+   gap: clamp(4px, 1.5vw, 8px);
+   padding: clamp(7px, 2vw, 11px);
+   border: 2px solid #ffffff;
+   border-right-color: #786bbd;
+   border-bottom-color: #786bbd;
+   border-radius: 12px;
+   background:
+      radial-gradient(circle at 20% 12%, rgba(255, 255, 255, 0.8), transparent 40%),
+      linear-gradient(145deg, #b6eaff, #d7baff 54%, #ffcaec);
+   box-shadow: inset 0 0 16px rgba(81, 64, 154, 0.18), 0 5px 12px rgba(42, 36, 89, 0.15);
+}
+
+.puzzle-tile {
+   display: grid;
+   place-items: center;
+   min-width: 0;
+   border: 2px solid #ffffff;
+   border-right-color: #9984cf;
+   border-bottom-color: #9984cf;
+   border-radius: 9px;
+   background: linear-gradient(145deg, #fffaff, #e6d8ff 58%, #ffc9ea);
+   color: #51418f;
+   font-size: clamp(17px, 4vw, 27px);
+   font-weight: 900;
+   text-shadow: 0 1px #ffffff;
+   cursor: pointer;
+   box-shadow: 0 2px 5px rgba(48, 37, 112, 0.2);
+   transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.puzzle-tile:not(:disabled):hover {
+   filter: brightness(1.05);
+   transform: translateY(-2px);
+}
+
+.puzzle-tile:active:not(:disabled) {
+   transform: translateY(1px);
+}
+
+.puzzle-tile:disabled {
+   border-color: transparent;
+   background: rgba(255, 255, 255, 0.14);
+   box-shadow: none;
+   cursor: default;
+}
+
+.game-actions {
+   display: flex;
+   justify-content: center;
+   gap: 7px;
+   flex-wrap: wrap;
+}
+
+.game-btn {
+   min-height: 32px;
+   padding: 6px 12px;
+   border: 2px solid #ffffff;
+   border-right-color: #786bbd;
+   border-bottom-color: #786bbd;
+   border-radius: 8px;
+   background: linear-gradient(180deg, #fffaff, #d7ccff);
+   color: var(--ink);
+   font: inherit;
+   font-size: 11px;
+   font-weight: 900;
+   cursor: pointer;
+   box-shadow: 0 3px 8px rgba(42, 36, 89, 0.15);
+}
+
+.game-btn:hover:not(:disabled) {
+   background: linear-gradient(180deg, #ffffff, #f8d7f0);
+   transform: translateY(-1px);
+}
+
+.game-btn:active:not(:disabled) {
+   transform: translateY(1px);
+}
+
+.game-btn:disabled {
+   opacity: 0.55;
+   cursor: not-allowed;
+}
+
+.tetris-layout {
+   width: min(100%, 370px);
+   display: grid;
+   grid-template-columns: minmax(0, 240px) minmax(90px, 1fr);
+   justify-content: center;
+   gap: 12px;
+}
+
+.tetris-screen {
+   width: 100%;
+   max-width: 240px;
+   overflow: hidden;
+   border: 3px solid #ffffff;
+   border-right-color: #514887;
+   border-bottom-color: #514887;
+   border-radius: 9px;
+   background: #171735;
+   box-shadow: 0 4px 12px rgba(35, 29, 94, 0.28);
+}
+
+.tetris-canvas {
+   display: block;
+   width: 100%;
+   height: auto;
+   image-rendering: pixelated;
+   outline: none;
+}
+
+.tetris-canvas:focus-visible {
+   outline: 3px solid #75f1ff;
+   outline-offset: -3px;
+}
+
+.tetris-side {
+   display: flex;
+   flex-direction: column;
+   align-items: stretch;
+   gap: 8px;
+   min-width: 0;
+}
+
+.tetris-readout {
+   display: grid;
+   gap: 2px;
+   padding: 5px 7px;
+   border: 1.5px solid #ffffff;
+   border-radius: 7px;
+   background: linear-gradient(135deg, rgba(255, 255, 255, 0.88), rgba(207, 238, 255, 0.74));
+}
+
+.tetris-readout span,
+.tetris-next-label {
+   font-size: 9px;
+   font-weight: 800;
+   text-transform: uppercase;
+   letter-spacing: 0.6px;
+}
+
+.tetris-readout strong {
+   font-size: 15px;
+   font-variant-numeric: tabular-nums;
+}
+
+.tetris-next {
+   width: 100%;
+   height: auto;
+   border: 2px solid #ffffff;
+   border-radius: 7px;
+   background: #171735;
+   image-rendering: pixelated;
+}
+
+.tetris-status {
+   min-height: 32px;
+   margin: 0;
+   font-size: 10px;
+   font-weight: 800;
+   line-height: 1.4;
+   text-align: center;
+}
+
+.tetris-help {
+   margin: 0;
+   font-size: 9px;
+   line-height: 1.5;
+   text-align: center;
+   opacity: 0.82;
+}
+
+.xo-status {
+   min-height: 17px;
+   margin: 0;
+   font-size: 12px;
+   font-weight: 800;
+   text-align: center;
+}
+
+.xo-board {
+   width: min(100%, 270px);
+   aspect-ratio: 1;
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 8px;
+   padding: 9px;
+   border: 2px solid #ffffff;
+   border-radius: 12px;
+   background: linear-gradient(145deg, #b8efff, #dfc5ff 55%, #ffc7e9);
+   box-shadow: inset 0 0 13px rgba(81, 64, 154, 0.16);
+}
+
+.xo-cell {
+   display: grid;
+   place-items: center;
+   min-width: 0;
+   border: 2px solid #ffffff;
+   border-right-color: #9781c5;
+   border-bottom-color: #9781c5;
+   border-radius: 9px;
+   background: linear-gradient(145deg, #fffaff, #ece5ff);
+   color: #6654a4;
+   font-size: clamp(34px, 8vw, 56px);
+   font-weight: 900;
+   line-height: 1;
+   cursor: pointer;
+   text-shadow: 0 2px 0 #ffffff;
+}
+
+.xo-cell[data-mark="O"] {
+   color: #e85da9;
+}
+
+.xo-cell:disabled {
+   cursor: default;
+}
+
+.xo-cell:not(:disabled):hover {
+   background: linear-gradient(145deg, #ffffff, #dff9ff);
+}
+
+.xo-score {
+   display: flex;
+   justify-content: center;
+   flex-wrap: wrap;
+   gap: 7px;
+   margin: 0;
+   font-size: 10px;
+   font-weight: 700;
+}
+
+.xo-score span {
+   padding: 4px 8px;
+   border-radius: 999px;
+   background: rgba(255, 255, 255, 0.7);
+}
+
+.game-btn:focus-visible,
+.puzzle-tile:focus-visible,
+.xo-cell:focus-visible,
+.game-jump-links .game-tab:focus-visible {
+   outline: 3px solid #2eb8d2;
+   outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+   .games-grid {
+      grid-template-columns: minmax(0, 1fr);
+   }
+}
+
+@media (max-width: 420px) {
+   .games-intro .win-body {
+      align-items: flex-start;
+   }
+
+   .tetris-layout {
+      grid-template-columns: minmax(0, 1fr) 82px;
+      gap: 8px;
+   }
+
+   .tetris-screen {
+      max-width: 100%;
+   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+   *,
+   *::before,
+   *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+   }
+}

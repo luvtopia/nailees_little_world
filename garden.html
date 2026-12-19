@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>my garden — Bubu's forest</title>
+   <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="css/garden.css" />
+</head>
+
+<body class="desktop-bg garden-page">
+   <div class="garden-shell">
+      <header class="topbar">
+         <div class="brand">
+            <div class="brand-title">garden</div>
+            <div class="brand-sub">Bubu's little forest ♡</div>
+         </div>
+         <nav class="nav-tabs" aria-label="Main navigation">
+            <a class="tab-btn" href="home.html"><span>🏠</span><span>home</span></a>
+            <a class="tab-btn" href="music.html"><span>🎧</span><span>music</span></a>
+            <a class="tab-btn" href="diary.html"><span>💬</span><span>diary</span></a>
+            <a class="tab-btn active" href="garden.html"><span>⭐</span><span>garden</span></a>
+            <a class="tab-btn" href="games.html"><span>🪐</span><span>games</span></a>
+            <a class="tab-btn" href="more.html"><span>😊</span><span>more ▾</span></a>
+         </nav>
+      </header>
+
+      <section class="win page-panel garden-panel" aria-label="Garden music controls">
+         <div class="win-bar">
+            <span>forest radio 🌿</span>
+            <div class="win-controls"><span>♪</span></div>
+         </div>
+         <div class="win-body page-panel-body">
+            <button type="button" class="panel-btn" data-player-prev aria-label="Previous track">⏮</button>
+            <button type="button" class="panel-btn" data-player-toggle aria-label="Play or pause">▶</button>
+            <button type="button" class="panel-btn" data-player-next aria-label="Next track">⏭</button>
+            <div class="panel-track">
+               <strong data-player-title>♪ Super Shy</strong>
+               <small data-player-artist>NewJeans</small>
+            </div>
+            <a class="win-link" href="home.html">↩ home</a>
+         </div>
+      </section>
+
+      <section class="win">
+         <div class="win-bar">
+            <span>Bubu's forest ♡</span>
+            <div class="win-controls">
+               <a class="win-link" href="home.html">↩ home</a>
+               <span>—</span>
+               <span>□</span>
+               <span>×</span>
+            </div>
+         </div>
+
+         <div class="win-body">
+            <div class="garden-hud">
+               <div class="hud-pills">
+                  <span class="hud-pill" id="hud-hearts">♡ 0</span>
+                  <span class="hud-pill" id="hud-bananas">🍌 0</span>
+                  <span class="hud-pill" id="hud-water">💧 0</span>
+               </div>
+               <span class="hud-pill" id="hud-tip" role="status" aria-live="polite">
+                  Welcome to Bubu's forest!
+               </span>
+            </div>
+
+            <div class="bubu-name">🐒 Bubu</div>
+
+            <div class="pixel-stage">
+               <canvas id="garden-canvas" width="640" height="360"
+                  aria-label="Bubu's forest. Choose an action, then click Bubu."></canvas>
+            </div>
+
+            <div class="forest-description">A little monkey living between the trees ♡</div>
+
+            <div class="pixel-toolbar" id="tool-bar">
+               <button class="pixel-btn is-active" type="button" data-tool="pet">♡ Pet Bubu</button>
+               <button class="pixel-btn" type="button" data-tool="banana">🍌 Give banana</button>
+               <button class="pixel-btn" type="button" data-tool="water">💧 Give water</button>
+            </div>
+         </div>
+      </section>
+   </div>
+   <script src="js/garden.js"></script>
+</body>
+
+</html>

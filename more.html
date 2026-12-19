@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>more — phoning</title>
+   <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="css/more.css" />
+</head>
+
+<body class="desktop-bg">
+   <div class="more-shell">
+      <header class="topbar">
+         <div class="brand">
+            <div class="brand-title">more</div>
+            <div class="brand-sub">make today your own ♡</div>
+         </div>
+         <nav class="nav-tabs" aria-label="Main navigation">
+            <a class="tab-btn" href="home.html"><span>🏠</span><span>home</span></a>
+            <a class="tab-btn" href="music.html"><span>🎧</span><span>music</span></a>
+            <a class="tab-btn" href="diary.html"><span>💬</span><span>diary</span></a>
+            <a class="tab-btn" href="garden.html"><span>⭐</span><span>garden</span></a>
+            <a class="tab-btn" href="games.html"><span>🪐</span><span>games</span></a>
+            <a class="tab-btn active" href="more.html"><span>😊</span><span>more ▾</span></a>
+         </nav>
+      </header>
+
+      <section class="win page-panel more-panel" aria-label="Music controls">
+         <div class="win-bar">
+            <span>daily dashboard ♡</span>
+            <div class="win-controls"><span data-today-date></span></div>
+         </div>
+         <div class="win-body page-panel-body">
+            <button type="button" class="panel-btn" data-player-prev aria-label="Previous track">⏮</button>
+            <button type="button" class="panel-btn" data-player-toggle aria-label="Play or pause">▶</button>
+            <button type="button" class="panel-btn" data-player-next aria-label="Next track">⏭</button>
+            <div class="panel-track">
+               <strong data-player-title>♪ Super Shy</strong>
+               <small data-player-artist>NewJeans</small>
+            </div>
+         </div>
+      </section>
+
+      <main class="more-grid">
+         <section class="win">
+            <div class="win-bar">
+               <span>how are you feeling?</span>
+               <div class="win-controls"><span>♡</span></div>
+            </div>
+            <div class="win-body">
+               <div class="mood-widget mood-widget-large" data-mood-widget>
+                  <div class="mood-readout">
+                     <span class="mood-face" data-mood-face aria-hidden="true">🙂</span>
+                     <strong data-mood-label>Doing okay</strong>
+                  </div>
+                  <label class="mood-range-label" for="more-mood-range">Drag the slider to match your mood</label>
+                  <input class="mood-range" id="more-mood-range" type="range" min="0" max="3" step="1" value="2"
+                     data-mood-range aria-label="Rate your mood from not great to feeling great" />
+                  <div class="mood-scale"><span>Not great</span><span>Feeling great</span></div>
+                  <p class="mood-help">Your mood color and emoji update on the Home page too.</p>
+               </div>
+            </div>
+         </section>
+
+         <section class="win more-todo-window">
+            <div class="win-bar">
+               <span>today's to-do list ☆</span>
+               <div class="win-controls"><span data-todo-count>0 tasks left</span></div>
+            </div>
+            <div class="win-body more-todo-body">
+               <p class="todo-date">A fresh list for <strong data-today-date></strong>. It resets when the day changes.</p>
+               <form class="todo-form" data-todo-form>
+                  <label class="visually-hidden" for="new-task">New task</label>
+                  <input id="new-task" name="task" type="text" maxlength="160" placeholder="What would you like to do today?" required />
+                  <button class="more-add-btn" type="submit">＋ add task</button>
+               </form>
+               <ul class="todo-list more-todo-list" data-todo-list data-todo-manage aria-label="Today's tasks"></ul>
+               <div class="more-todo-footer">
+                  <button class="clear-completed-btn" type="button" data-clear-completed>clear completed</button>
+                  <span>Today's list only — no task history is kept.</span>
+               </div>
+            </div>
+         </section>
+      </main>
+      <p class="daily-status more-status" data-daily-status role="status" aria-live="polite"></p>
+   </div>
+</body>
+
+</html>

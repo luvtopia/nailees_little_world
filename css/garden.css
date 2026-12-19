@@ -1,0 +1,144 @@
+/* Pixel-art garden styles */
+.garden-page {
+   image-rendering: pixelated;
+}
+
+.garden-shell {
+   max-width: 1040px;
+   margin: 0 auto;
+}
+
+.garden-hud {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 10px;
+   font-size: 12px;
+   font-weight: 800;
+}
+
+.hud-pills {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 6px;
+}
+
+.hud-pill {
+   background: rgba(255, 255, 255, 0.85);
+   border: 2px solid #ffffff;
+   border-right-color: #746cc4;
+   border-bottom-color: #746cc4;
+   border-radius: 6px;
+   padding: 4px 10px;
+   color: #2a2459;
+}
+
+.pixel-stage {
+   position: relative;
+   width: 100%;
+   border: 3px solid #ffffff;
+   border-right-color: #6b63bd;
+   border-bottom-color: #6b63bd;
+   border-radius: 8px;
+   overflow: hidden;
+   background: #87ceeb;
+   box-shadow: inset 0 0 0 3px #dcd8ff;
+}
+
+#garden-canvas {
+   display: block;
+   width: 100%;
+   height: auto;
+   image-rendering: pixelated;
+   image-rendering: crisp-edges;
+   cursor: pointer;
+}
+
+.bubu-name {
+   padding: 8px;
+   color: var(--ink);
+   font-size: 14px;
+   font-weight: 800;
+   text-align: center;
+}
+
+.forest-description {
+   padding: 8px 10px 0;
+   color: var(--ink);
+   font-size: 12px;
+   opacity: 0.78;
+   text-align: center;
+}
+
+.pixel-toolbar {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   justify-content: center;
+   margin-top: 10px;
+}
+
+.pixel-btn {
+   font-family: "Courier New", monospace;
+   font-size: 12px;
+   font-weight: 800;
+   color: #262054;
+   background: linear-gradient(180deg, #ffffff 0%, #d4cfff 100%);
+   border: 2px solid #ffffff;
+   border-right-color: #6b63bd;
+   border-bottom-color: #6b63bd;
+   border-radius: 6px;
+   padding: 7px 12px;
+   cursor: pointer;
+   user-select: none;
+}
+
+.pixel-btn.is-active {
+   background: #ffe97d;
+   transform: translateY(1px);
+}
+
+.pixel-btn:active {
+   transform: translateY(2px);
+}
+
+/* Compact garden iframe mode */
+body.is-embed {
+   min-height: 0;
+   padding: 0;
+   background: transparent;
+}
+
+body.is-embed .topbar,
+body.is-embed .win-bar,
+body.is-embed .garden-hud,
+body.is-embed .page-panel {
+   display: none;
+}
+
+body.is-embed .win {
+   background: transparent;
+   border: 0;
+   box-shadow: none;
+   border-radius: 0;
+}
+
+body.is-embed .win-body {
+   padding: 0;
+}
+
+body.is-embed #garden-canvas {
+   height: 215px;
+}
+
+body.is-embed .pixel-toolbar {
+   margin-top: 6px;
+   gap: 5px;
+}
+
+body.is-embed .pixel-btn {
+   padding: 4px 8px;
+   font-size: 11px;
+}

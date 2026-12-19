@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta name="theme-color" content="#8684e3" />
+   <title>phoning — naile's little world</title>
+   <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="desktop-bg">
+   <div id="page-mount" aria-live="polite"></div>
+   <p id="shell-status" role="status" hidden></p>
+   <dialog class="win api-auth-dialog" id="api-auth-dialog" aria-labelledby="api-auth-title">
+      <div class="win-bar">
+         <span id="api-auth-title">Diary & mood access ♡</span>
+      </div>
+      <form class="win-body api-auth-form" id="api-auth-form">
+         <p>Enter the shared passcode to load and save Diary and mood data.</p>
+         <label for="api-auth-passcode">Access passcode</label>
+         <input id="api-auth-passcode" type="password" autocomplete="current-password" required />
+         <p class="api-auth-message" id="api-auth-message" role="status" aria-live="polite"></p>
+         <div class="api-auth-actions">
+            <button class="panel-btn" type="button" data-auth-cancel>cancel</button>
+            <button class="panel-btn" type="submit">continue</button>
+         </div>
+      </form>
+   </dialog>
+   <script src="js/shell.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>diary — phoning</title>
+   <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="css/diary.css" />
+</head>
+
+<body class="desktop-bg">
+   <div class="diary-shell">
+      <header class="topbar">
+         <div class="brand">
+            <div class="brand-title">diary</div>
+            <div class="brand-sub">little thoughts, just for you ♡</div>
+         </div>
+         <nav class="nav-tabs" aria-label="Main navigation">
+            <a class="tab-btn" href="home.html"><span>🏠</span><span>home</span></a>
+            <a class="tab-btn" href="music.html"><span>🎧</span><span>music</span></a>
+            <a class="tab-btn active" href="diary.html"><span>💬</span><span>diary</span></a>
+            <a class="tab-btn" href="garden.html"><span>⭐</span><span>garden</span></a>
+            <a class="tab-btn" href="games.html"><span>🪐</span><span>games</span></a>
+            <a class="tab-btn" href="more.html"><span>😊</span><span>more ▾</span></a>
+         </nav>
+      </header>
+
+      <section class="win page-panel diary-panel" aria-label="Music controls">
+         <div class="win-bar">
+            <span>diary desk ♡</span>
+            <div class="win-controls"><span>private notes</span></div>
+         </div>
+         <div class="win-body page-panel-body">
+            <button type="button" class="panel-btn" data-player-prev aria-label="Previous track">⏮</button>
+            <button type="button" class="panel-btn" data-player-toggle aria-label="Play or pause">▶</button>
+            <button type="button" class="panel-btn" data-player-next aria-label="Next track">⏭</button>
+            <div class="panel-track">
+               <strong data-player-title>♪ Super Shy</strong>
+               <small data-player-artist>NewJeans</small>
+            </div>
+         </div>
+      </section>
+
+      <main class="diary-layout">
+         <section class="win diary-list-window" aria-labelledby="diary-list-title">
+            <div class="win-bar">
+               <span id="diary-list-title">my entries</span>
+               <div class="win-controls"><span id="entry-count">0 entries</span></div>
+            </div>
+            <div class="win-body diary-list-body">
+               <button type="button" class="diary-new-btn" id="new-entry">＋ new entry</button>
+               <ul class="diary-entry-list" id="entry-list" aria-label="Saved diary entries"></ul>
+               <p class="diary-empty" id="empty-list">Your diary is waiting for its first little story.</p>
+            </div>
+         </section>
+
+         <section class="win diary-editor-window" aria-labelledby="editor-title">
+            <div class="win-bar">
+               <span id="editor-title">a little page for you ♡</span>
+               <div class="win-controls"><span>✎</span></div>
+            </div>
+            <form class="win-body diary-editor" id="diary-form">
+               <label for="entry-title">Title</label>
+               <input id="entry-title" name="title" type="text" maxlength="80"
+                  placeholder="Give today a name..." required />
+
+               <label for="entry-content">Your thoughts</label>
+               <textarea id="entry-content" name="content" rows="12" maxlength="10000"
+                  placeholder="Write whatever is on your mind ♡" required></textarea>
+
+               <div class="diary-editor-footer">
+                  <span id="entry-date">A new page starts here.</span>
+                  <div class="diary-actions">
+                     <button class="diary-delete-btn" id="delete-entry" type="button" hidden>delete</button>
+                     <button class="diary-save-btn" type="submit">save entry ♡</button>
+                  </div>
+               </div>
+            </form>
+         </section>
+      </main>
+      <p class="diary-status" id="diary-status" role="status" aria-live="polite"></p>
+   </div>
+
+   <script src="js/diary.js"></script>
+</body>
+
+</html>

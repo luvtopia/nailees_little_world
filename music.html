@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+   <meta charset="utf-8" />
+   <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <title>music — phoning</title>
+   <link rel="stylesheet" href="css/style.css" />
+   <link rel="stylesheet" href="css/music.css" />
+</head>
+
+<body class="desktop-bg">
+   <div class="music-shell">
+      <header class="topbar">
+         <div class="brand">
+            <div class="brand-title">music</div>
+            <div class="brand-sub">naile's little world ♡</div>
+         </div>
+         <nav class="nav-tabs" aria-label="Main navigation">
+            <a class="tab-btn" href="home.html"><span>🏠</span><span>home</span></a>
+            <a class="tab-btn active" href="music.html"><span>🎧</span><span>music</span></a>
+            <a class="tab-btn" href="diary.html"><span>💬</span><span>diary</span></a>
+            <a class="tab-btn" href="garden.html"><span>⭐</span><span>garden</span></a>
+            <a class="tab-btn" href="games.html"><span>🪐</span><span>games</span></a>
+            <a class="tab-btn" href="more.html"><span>😊</span><span>more ▾</span></a>
+         </nav>
+      </header>
+
+      <section class="win page-panel music-panel" aria-label="Music controls">
+         <div class="win-bar">
+            <span>vinyl deck ♪</span>
+            <div class="win-controls"><span>6 tracks</span></div>
+         </div>
+         <div class="win-body page-panel-body">
+            <button type="button" class="panel-btn" data-player-prev>⏮</button>
+            <button type="button" class="panel-btn" data-player-toggle>▶</button>
+            <button type="button" class="panel-btn" data-player-next>⏭</button>
+            <div class="panel-track">
+               <strong data-player-title>♪ Super Shy</strong>
+               <small data-player-artist>NewJeans</small>
+            </div>
+            <label class="panel-vol">
+               <span>🔊</span>
+               <input id="music-vol" type="range" min="0" max="1" step="0.01" value="0.8" />
+            </label>
+         </div>
+      </section>
+
+      <div class="music-grid">
+         <section class="win">
+            <div class="win-bar">
+               <span>now playing ♪</span>
+               <div class="win-controls"><span>—</span><span>□</span><span>×</span></div>
+            </div>
+            <div class="win-body">
+               <div class="disc-wrap" id="disc">♪</div>
+               <div class="now-title" id="now-title">Super Shy</div>
+               <div class="now-artist" id="now-artist">NewJeans</div>
+
+               <div class="player-controls">
+                  <button class="tab-btn" id="prev-btn" type="button">⏮</button>
+                  <button class="tab-btn" id="play-btn" type="button">▶</button>
+                  <button class="tab-btn" id="next-btn" type="button">⏭</button>
+               </div>
+
+               <div class="seek-row">
+                  <span id="cur-time">0:00</span>
+                  <input id="seek" type="range" min="0" max="100" value="0" step="0.1" />
+                  <span id="dur-time">0:00</span>
+               </div>
+            </div>
+         </section>
+
+         <section class="win">
+            <div class="win-bar">
+               <span>playlist</span>
+               <div class="win-controls"><span>×</span></div>
+            </div>
+            <div class="win-body">
+               <ul class="track-list" id="track-list"></ul>
+            </div>
+         </section>
+      </div>
+   </div>
+
+   <script>
+      (function initMusicPage() {
+         const shell = window.NAILE_SHELL;
+         if (!shell) return;
+
+         const { TRACKS, audio, playTrack, togglePlay, getIndex, setVolume } = shell;
+         const listEl = document.getElementById("track-list");
+         const nowTitle = document.getElementById("now-title");
+         const nowArtist = document.getElementById("now-artist");
+         const playBtn = document.getElementById("play-btn");
+         const prevBtn = document.getElementById("prev-btn");
+         const nextBtn = document.getElementById("next-btn");
+         const seek = document.getElementById("seek");
+         const vol = document.getElementById("music-vol");
+         const curTime = document.getElementById("cur-time");
+         const durTime = document.getElementById("dur-time");
+         const disc = document.getElementById("disc");
+
+         const fmt = (sec) => {
+            if (!Number.isFinite(sec)) return "0:00";
+            const m = Math.floor(sec / 60);
+            const s = Math.floor(sec % 60);
+            return `${m}:${String(s).padStart(2, "0")}`;
+         };
+
+         function currentIdx() {
+            return getIndex();
+         }
+
+         function sync() {
+            const idx = currentIdx();
+            const t = TRACKS[idx];
+            nowTitle.textContent = t.title;
+            nowArtist.textContent = t.artist;
+            playBtn.textContent = audio.paused ? "▶" : "❚❚";
+            disc.classList.toggle("is-playing", !audio.paused);
+
+            listEl.innerHTML = "";
+            TRACKS.forEach((tr, i) => {
+               const li = document.createElement("li");
+               li.className = "track-item" + (i === idx ? " is-active" : "");
+               li.innerHTML = `
+                  <div class="track-meta">
+                     <span>${i + 1}. ${tr.title}</span>
+                     <span class="track-sub">${tr.artist}</span>
+                  </div>
+                  <span>${i === idx && !audio.paused ? "❚❚" : "▶"}</span>
+               `;
+               li.addEventListener("click", () => {
+                  if (i === idx) togglePlay();
+                  else playTrack(i, true);
+               });
+               listEl.appendChild(li);
+            });
+         }
+
+         prevBtn.addEventListener("click", () => playTrack(currentIdx() - 1, true));
+         nextBtn.addEventListener("click", () => playTrack(currentIdx() + 1, true));
+         playBtn.addEventListener("click", togglePlay);
+
+         vol.value = String(audio.volume);
+         vol.addEventListener("input", () => {
+            setVolume(vol.value);
+         });
+
+         seek.addEventListener("input", () => {
+            if (audio.duration) audio.currentTime = Number(seek.value);
+         });
+
+         const onLoadedMetadata = () => {
+            seek.max = audio.duration || 100;
+            durTime.textContent = fmt(audio.duration);
+         };
+
+         const onTimeUpdate = () => {
+            if (audio.duration) seek.max = audio.duration;
+            seek.value = audio.currentTime || 0;
+            curTime.textContent = fmt(audio.currentTime);
+         };
+
+         audio.addEventListener("loadedmetadata", onLoadedMetadata);
+         audio.addEventListener("timeupdate", onTimeUpdate);
+         audio.addEventListener("play", sync);
+         audio.addEventListener("pause", sync);
+         window.addEventListener("naile:pagehide", () => {
+            audio.removeEventListener("loadedmetadata", onLoadedMetadata);
+            audio.removeEventListener("timeupdate", onTimeUpdate);
+            audio.removeEventListener("play", sync);
+            audio.removeEventListener("pause", sync);
+         }, { once: true });
+
+         if (audio.readyState >= HTMLMediaElement.HAVE_METADATA) onLoadedMetadata();
+         onTimeUpdate();
+         sync();
+      })();
+   </script>
+</body>
+
+</html>

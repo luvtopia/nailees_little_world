@@ -1,0 +1,119 @@
+.more-shell {
+   max-width: 1000px;
+   margin: 0 auto;
+}
+
+.more-panel .win-bar {
+   background: linear-gradient(90deg, #ffe9a8 0%, #f1d8ff 100%);
+}
+
+.more-grid {
+   display: grid;
+   grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.4fr);
+   gap: 14px;
+   align-items: start;
+}
+
+.mood-range-label,
+.mood-help {
+   font-size: 11px;
+}
+
+.mood-help {
+   margin: 2px 0 0;
+   opacity: 0.75;
+}
+
+.todo-date {
+   margin: 0;
+   font-size: 12px;
+   line-height: 1.5;
+}
+
+.todo-form {
+   display: flex;
+   gap: 8px;
+}
+
+.todo-form input {
+   flex: 1;
+   min-width: 0;
+   border: 1.5px solid #ffffff;
+   border-right-color: var(--border-dark);
+   border-bottom-color: var(--border-dark);
+   border-radius: 8px;
+   padding: 8px 10px;
+   background: rgba(255, 255, 255, 0.82);
+   color: var(--ink);
+   font: inherit;
+   font-size: 12px;
+}
+
+.more-add-btn,
+.clear-completed-btn,
+.todo-remove {
+   border: 1.5px solid #ffffff;
+   border-right-color: var(--border-dark);
+   border-bottom-color: var(--border-dark);
+   border-radius: 7px;
+   color: var(--ink);
+   font: inherit;
+   font-size: 11px;
+   font-weight: 800;
+   cursor: pointer;
+}
+
+.more-add-btn {
+   flex: none;
+   padding: 7px 10px;
+   background: linear-gradient(180deg, #ffffff 0%, #ded9ff 100%);
+}
+
+.more-todo-list {
+   margin-top: 4px;
+}
+
+.todo-remove {
+   width: 24px;
+   height: 24px;
+   background: rgba(255, 255, 255, 0.82);
+   font-size: 16px;
+   line-height: 1;
+}
+
+.more-todo-footer {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-top: 4px;
+}
+
+.clear-completed-btn {
+   padding: 6px 9px;
+   background: rgba(255, 255, 255, 0.78);
+}
+
+.more-todo-footer span {
+   font-size: 10px;
+   opacity: 0.72;
+}
+
+.visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   padding: 0;
+   margin: -1px;
+   overflow: hidden;
+   clip: rect(0, 0, 0, 0);
+   white-space: nowrap;
+   border: 0;
+}
+
+@media (max-width: 700px) {
+   .more-grid {
+      grid-template-columns: 1fr;
+   }
+}
